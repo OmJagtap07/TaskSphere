@@ -1,0 +1,31 @@
+erDiagram
+    Users {
+        INT user_id PK
+        VARCHAR(100) name
+        VARCHAR(100) email UK
+    }
+    
+    Projects {
+        INT project_id PK
+        VARCHAR(100) project_name
+        INT owner_id FK
+    }
+    
+    Tasks {
+        INT task_id PK
+        VARCHAR(255) task_name
+        INT project_id FK
+        INT assigned_user_id FK
+        VARCHAR(50) status
+    }
+    
+    UserProjects {
+        INT user_id PK, FK
+        INT project_id PK, FK
+    }
+    
+    Users ||--o{ Projects : "Owns"
+    Users ||--o{ Tasks : "Assigned To"
+    Projects ||--o{ Tasks : "Contains"
+    Users ||--o{ UserProjects : "Part Of"
+    Projects ||--o{ UserProjects : "Has Members"
